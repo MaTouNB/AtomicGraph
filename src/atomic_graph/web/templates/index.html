@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ title }}</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-border: #c7d2fe;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --green-border: #a7f3d0;
+      --blue: #0284c7;
+      --blue-soft: #f0f9ff;
+      --blue-border: #bae6fd;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ===== Top Header ===== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #0f172a;
+      color: #ffffff;
+      border-bottom: 1px solid #1e293b;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.16);
+    }
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.45);
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: #94a3b8;
+      margin: 2px 0 0 0;
+    }
+
+    .nav-tabs {
+      display: flex;
+      background: #1e293b;
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      gap: 4px;
+    }
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .nav-tab:hover { color: #ffffff; background: rgba(255, 255, 255, 0.06); }
+    .nav-tab.active {
+      background: #4f46e5;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.4);
+    }
+
+    .nav-stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .stat-chip {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+    }
+    .stat-chip.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #a5b4fc; }
+    .stat-chip.ok { background: rgba(5, 150, 105, 0.2); border-color: rgba(52, 211, 153, 0.4); color: #a7f3d0; }
+    .stat-chip.warn { background: rgba(217, 119, 6, 0.22); border-color: rgba(251, 191, 36, 0.45); color: #fde68a; }
+
+    /* ===== Main Container ===== */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px 24px 56px;
+    }
+
+    .alert-error {
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      color: #991b1b;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    /* ===== Hero 3-Step Workflow Banner ===== */
+    .hero-banner {
+      background: linear-gradient(135deg, #ffffff 0%, #eef2ff 100%);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .hero-left { flex: 1; min-width: 280px; }
+    .hero-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0 0 6px 0;
+      color: var(--text);
+    }
+    .hero-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 0 0 14px 0;
+    }
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .step-item {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #dde3f3;
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+    .step-num {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    .step-title { font-size: 13px; font-weight: 700; color: var(--text); }
+    .step-text { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    /* ===== Buttons ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 18px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-success {
+      background: var(--green);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.22);
+    }
+    .btn-success:hover:not(:disabled) { background: #047857; }
+    .btn-dark {
+      background: #0f172a;
+      color: #ffffff;
+    }
+    .btn-dark:hover:not(:disabled) { background: #1e293b; }
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--surface-soft); border-color: #94a3b8; }
+    .btn-sm { padding: 6px 12px; font-size: 12px; border-radius: 7px; }
+
+    /* ===== Section Headings ===== */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 24px 0 12px;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0;
+      color: var(--text);
+    }
+    .section-hint { font-size: 12px; color: var(--text-muted); }
+
+    /* ===== Generic Card ===== */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 20px;
+    }
+
+    /* ===== Experience Cards (Centerpiece) ===== */
+    .exp-list { display: flex; flex-direction: column; gap: 20px; }
+    .exp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    .exp-card-header {
+      padding: 18px 22px;
+      background: linear-gradient(180deg, #ffffff 0%, #fafbff 100%);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .exp-id-badge {
+      display: inline-block;
+      background: #0f172a;
+      color: #ffffff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    .exp-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0;
+      display: inline;
+      vertical-align: middle;
+    }
+    .exp-meta {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .tag-pill {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+      font-weight: 500;
+    }
+    .exp-body { padding: 20px 22px; display: flex; flex-direction: column; gap: 18px; }
+
+    .context-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 15px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .context-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .sub-block-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 10px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .count-pill {
+      font-size: 11px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Atomic Bullet Sub-Cards Grid */
+    .bullets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 14px;
+    }
+    .bullet-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .bullet-card:hover { border-color: var(--primary-border); transform: translateY(-1px); }
+    .bullet-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .bid-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .focus-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .metric-highlight {
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      color: #065f46;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .bullet-action { font-size: 13.5px; font-weight: 700; color: var(--text); margin: 0; }
+    .bullet-tech { font-size: 12.5px; color: var(--text-secondary); margin: 0; }
+    .evidence-toggle {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .evidence-toggle summary { cursor: pointer; font-weight: 600; color: var(--primary); }
+    .evidence-toggle p { margin: 6px 0 0 0; color: var(--text-secondary); }
+
+    /* Angle Hints & Pitfalls */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    .angle-card {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: #312e81;
+    }
+    .angle-key {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      font-size: 12px;
+      margin-bottom: 4px;
+      display: block;
+    }
+    .pitfall-card {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      font-size: 12.5px;
+      color: #78350f;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .pitfall-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--amber);
+    }
+
+    /* HardFacts & Skills Row */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 20px;
+    }
+    .info-row {
+      padding: 8px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 13px;
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-label { font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+    .skill-tier { margin-bottom: 14px; }
+    .skill-tier:last-child { margin-bottom: 0; }
+    .skill-tier-head {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .skill-tier-name { font-size: 13px; font-weight: 700; }
+    .skill-tier-note { font-size: 11.5px; color: var(--text-muted); }
+    .pill-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill-core { background: var(--green-soft); color: #065f46; border: 1px solid var(--green-border); padding: 4px 10px; border-radius: 7px; font-size: 12px; font-weight: 600; }
+    .pill-familiar { background: var(--blue-soft); color: #075985; border: 1px solid var(--blue-border); padding: 4px 10px; border-radius: 7px; font-size: 12px; font-weight: 600; }
+    .pill-exposed { background: var(--amber-soft); color: #92400e; border: 1px solid var(--amber-border); padding: 4px 10px; border-radius: 7px; font-size: 12px; font-weight: 600; }
+
+    /* ===== View 2: JD Compiler Workbench ===== */
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: 420px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+    .sticky-panel { position: sticky; top: 82px; }
+    .sample-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .sample-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 9px 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sample-btn:hover { background: var(--primary-soft); border-color: var(--primary); }
+    .sample-btn-title { font-size: 12.5px; font-weight: 700; color: var(--text); display: block; }
+    .sample-btn-sub { font-size: 11.5px; color: var(--text-muted); }
+
+    .jd-textarea {
+      width: 100%;
+      min-height: 290px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text);
+      resize: vertical;
+      background: #ffffff;
+    }
+    .jd-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+
+    .compile-footer {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 56px 28px;
+      text-align: center;
+    }
+    .empty-icon { font-size: 36px; margin-bottom: 10px; }
+    .empty-title { font-size: 16px; font-weight: 800; margin: 0 0 8px 0; }
+    .empty-desc { font-size: 13px; color: var(--text-muted); max-width: 460px; margin: 0 auto 18px; }
+
+    /* Audit Banner */
+    .audit-banner {
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .audit-pass { background: var(--green-soft); border: 1px solid var(--green-border); }
+    .audit-fail { background: var(--red-soft); border: 1px solid var(--red-border); }
+    .audit-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .badge-pass {
+      display: inline-block;
+      background: var(--green);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .badge-fail {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .audit-meta {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #065f46;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .export-toast {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--green-border);
+      font-size: 12px;
+      color: #065f46;
+    }
+
+    /* Result Sub-Tabs */
+    .subtabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .subtab {
+      border: none;
+      background: transparent;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      transition: all 0.15s ease;
+    }
+    .subtab:hover { color: var(--text); }
+    .subtab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+    /* Resume Preview Frame */
+    .resume-frame-wrap {
+      background: #e2e8f0;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+    }
+    .resume-iframe {
+      width: 100%;
+      height: 680px;
+      border: none;
+      border-radius: 8px;
+      background: #ffffff;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Pitch & Diff Cards */
+    .pitch-box {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin: 14px 0;
+    }
+    .diff-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 14px;
+      background: #fff;
+    }
+    .diff-item-head {
+      padding: 10px 14px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+    }
+    .diff-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 14px;
+    }
+    .diff-orig {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+    .diff-new {
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 12.5px;
+      color: var(--text);
+    }
+
+    .qa-item {
+      border: 1px solid var(--amber-border);
+      background: var(--amber-soft);
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .qa-item summary {
+      padding: 13px 16px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      list-style: none;
+    }
+    .qa-item summary::-webkit-details-marker { display: none; }
+    .qa-answer {
+      padding: 12px 16px 14px;
+      border-top: 1px solid var(--amber-border);
+      background: rgba(255, 255, 255, 0.72);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 980px) {
+      .steps-row, .profile-grid, .workbench-grid, .diff-cols {
+        grid-template-columns: 1fr;
+      }
+      .sticky-panel { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Top Navigation Bar ===== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">AG</div>
+        <div>
+          <h1 class="brand-title">AtomicGraph</h1>
+          <p class="brand-sub">个人原子经验卡片库 · 零幻觉简历编译与 PDF 导出引擎</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="主视图切换">
+        <button id="tab-assets" class="nav-tab active" onclick="switchView('assets')">
+          ① 原子经验卡片库
+        </button>
+        <button id="tab-compiler" class="nav-tab" onclick="switchView('compiler')">
+          ② JD 靶向编译 &amp; 导出 PDF
+        </button>
+      </nav>
+
+      <div id="nav-stats" class="nav-stats">
+        <span class="stat-chip">正在加载经验库...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="global-error" class="alert-error hidden"></div>
+
+    <!-- ==================== VIEW 1: ATOMIC EXPERIENCE CARDS ==================== -->
+    <section id="view-assets">
+      <!-- 3-Step Guide Banner -->
+      <div class="hero-banner">
+        <div class="hero-left">
+          <h2 class="hero-title">这是什么？你的「防幻觉简历零件库」</h2>
+          <p class="hero-desc">所有对外输出的定制简历、破冰招呼语、面试小抄，都必须 100% 拼装自下方经过核验的原子卡片，代码护栏自动拦截编造数字和技能夸大。</p>
+          <div class="steps-row">
+            <div class="step-item">
+              <span class="step-num">STEP 1</span>
+              <div class="step-title">沉淀原子经验卡片</div>
+              <div class="step-text">把项目拆成独立战绩原子（含真实指标与原始依据）+ 踩坑权衡。</div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">STEP 2</span>
+              <div class="step-title">按目标 JD 靶向编译</div>
+              <div class="step-text">粘贴 JD 自动挑选最匹配卡片，对齐专业术语并做双层防幻觉审计。</div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">STEP 3</span>
+              <div class="step-title">一键导出 PDF 简历</div>
+              <div class="step-text">核对逐条 Diff 后，直接下载排版好的 A4 PDF 简历与面试小抄。</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <button class="btn btn-primary" onclick="switchView('compiler')">
+            去粘贴 JD 编译简历 →
+          </button>
+        </div>
+      </div>
+
+      <!-- Missing Metrics Warning (if any) -->
+      <div id="missing-metrics-banner" class="hidden card" style="border-color: var(--amber-border); background: var(--amber-soft); margin-bottom: 20px;">
+        <strong style="color: var(--amber);">待补充量化指标提醒</strong>
+        <ul id="missing-metrics-list" style="margin: 8px 0 0 18px; padding: 0; font-size: 13px; color: #78350f;"></ul>
+      </div>
+
+      <!-- Experience Cards FIRST (visual centerpiece) -->
+      <div class="section-head">
+        <h2 class="section-title">原子经验卡片 (Experience Cards)</h2>
+        <span class="section-hint">每张卡片包含「原子战绩」+「多视角改写策略」+「面试踩坑权衡」</span>
+      </div>
+      <div id="experience-cards" class="exp-list"></div>
+
+      <!-- Hard Facts & 3-Tier Skills Matrix -->
+      <div class="section-head" style="margin-top: 32px;">
+        <h2 class="section-title">不可篡改的事实底座 (HardFacts &amp; 技能白名单)</h2>
+        <span class="section-hint">Layer 1 Python 代码护栏将强制校验所有输出不得越出以下边界</span>
+      </div>
+      <div class="profile-grid">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 10px;">
+            <strong style="font-size:14px;">个人硬性事实白名单</strong>
+            <span class="tag-pill">唯一事实源</span>
+          </div>
+          <div id="hard-facts-body"></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px;">
+            <strong style="font-size:14px;">技能三级白名单矩阵</strong>
+            <span style="font-size:12px; color:var(--amber); font-weight:600;">Exposed 技能严禁写“精通 / 主导”</span>
+          </div>
+          <div id="skills-matrix"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: JD COMPILER & PDF EXPORT ==================== -->
+    <section id="view-compiler" class="hidden">
+      <div class="workbench-grid">
+        <!-- Left Panel: JD Input -->
+        <div class="card sticky-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px;">
+            <strong style="font-size:15px;">粘贴目标岗位 JD</strong>
+            <span id="engine-badge" class="tag-pill">等待编译</span>
+          </div>
+
+          <div style="font-size:12px; color:var(--text-muted); margin-bottom: 8px;">快速体验（点击一键填入内置对比 JD）：</div>
+          <div id="sample-jd-buttons" class="sample-row"></div>
+
+          <textarea id="jd-input" class="jd-textarea"
+            placeholder="在此粘贴目标岗位的完整 JD（岗位职责、任职要求、业务场景等）..."></textarea>
+
+          <div class="compile-footer">
+            <label class="checkbox-label">
+              <input id="toggle-llm-judge" type="checkbox" checked />
+              启用 Layer 2 语义蕴含审计
+            </label>
+            <button id="btn-compile" class="btn btn-primary" onclick="runCompile()">
+              <span id="compile-spinner" class="spinner hidden"></span>
+              <span>开始编译 &amp; 防幻觉审计</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Panel: Results & PDF Export -->
+        <div>
+          <div id="compiler-empty" class="empty-state">
+            <div class="empty-icon">📄</div>
+            <h3 class="empty-title">准备生成你的零幻觉定制简历</h3>
+            <p class="empty-desc">在左侧点击任意内置样本按钮（或粘贴真实目标 JD），点击「开始编译 &amp; 防幻觉审计」，即可在线预览排版好的 A4 简历并一键导出 PDF 文件。</p>
+            <button class="btn btn-outline" onclick="quickDemoCompile(0)">
+              一键体验：用 FDE 样本 JD 立即编译 →
+            </button>
+          </div>
+
+          <div id="compiler-results" class="hidden">
+            <!-- Audit Status + Export PDF Actions -->
+            <div id="audit-panel" class="audit-banner"></div>
+
+            <!-- Result Sub-Tabs -->
+            <div id="result-subtabs-wrap" class="hidden">
+              <div class="subtabs">
+                <button id="subtab-resume" class="subtab active" onclick="switchResultTab('resume')">
+                  📄 A4 简历预览 &amp; 导出 PDF
+                </button>
+                <button id="subtab-pitch" class="subtab" onclick="switchResultTab('pitch')">
+                  💬 破冰招呼语 &amp; 匹配分析
+                </button>
+                <button id="subtab-diff" class="subtab" onclick="switchResultTab('diff')">
+                  🔍 逐条 Diff 溯源对比
+                </button>
+                <button id="subtab-cheat" class="subtab" onclick="switchResultTab('cheat')">
+                  🛡️ 面试防深挖小抄
+                </button>
+              </div>
+
+              <!-- Sub-Tab 1: A4 Resume Preview + PDF Export -->
+              <div id="panel-resume" class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
+                  <div>
+                    <strong style="font-size:15px;">单页 A4 定制简历预览</strong>
+                    <div style="font-size:12px; color:var(--text-muted);">排版已适配标准 A4 纸张，可直接点击右侧按钮下载矢量 PDF 文件</div>
+                  </div>
+                  <div class="action-bar">
+                    <button id="btn-download-pdf-2" class="btn btn-primary btn-sm" onclick="downloadPdf()">
+                      ⬇ 下载 PDF 简历
+                    </button>
+                    <button class="btn btn-outline btn-sm" onclick="openPrintableResume()">
+                      打印 / 另存为 PDF
+                    </button>
+                  </div>
+                </div>
+                <div class="resume-frame-wrap">
+                  <iframe id="resume-preview-frame" class="resume-iframe" title="定制简历预览"></iframe>
+                </div>
+              </div>
+
+              <!-- Sub-Tab 2: Pitch & Match Analysis -->
+              <div id="panel-pitch" class="card hidden">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap;">
+                  <div>
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                      <h3 id="res-role-title" style="margin:0; font-size:17px; font-weight:800;"></h3>
+                      <span id="res-angle" class="bid-tag"></span>
+                    </div>
+                    <p id="res-rationale" style="margin:8px 0 0 0; font-size:13px; color:var(--text-secondary);"></p>
+                  </div>
+                  <div style="text-align:right; background:var(--primary-soft); border:1px solid var(--primary-border); border-radius:10px; padding:10px 16px;">
+                    <div id="res-score" style="font-size:24px; font-weight:800; color:var(--primary); line-height:1.1;">--</div>
+                    <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">综合匹配评分</div>
+                  </div>
+                </div>
+
+                <div class="pitch-box">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <strong style="font-size:13px; color:#312e81;">高信噪比破冰招呼语（已过滤空洞 AI 套话）</strong>
+                    <button id="btn-copy-pitch" class="btn btn-outline btn-sm" onclick="copyPitch()">一键复制</button>
+                  </div>
+                  <p id="res-pitch" style="margin:0; font-size:14px; color:var(--text); line-height:1.7;"></p>
+                </div>
+
+                <div>
+                  <div style="font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:8px;">本次勾选的白名单核心技能</div>
+                  <div id="res-skills" class="pill-wrap"></div>
+                </div>
+              </div>
+
+              <!-- Sub-Tab 3: Bullet-by-Bullet Diff -->
+              <div id="panel-diff" class="card hidden">
+                <div style="margin-bottom:14px;">
+                  <strong style="font-size:15px;">逐条改写 Diff 对比（像素级溯源）</strong>
+                  <div style="font-size:12px; color:var(--text-muted);">每条简历表述均绑定原始 <code style="font-family:monospace;">bullet_id</code>，方便你逐条确认无夸大、无编造</div>
+                </div>
+                <div id="diff-list"></div>
+              </div>
+
+              <!-- Sub-Tab 4: Interview Cheat Sheet -->
+              <div id="panel-cheat" class="card hidden">
+                <div style="margin-bottom:14px;">
+                  <strong style="font-size:15px;">《面试防深挖小抄》</strong>
+                  <div style="font-size:12px; color:var(--text-muted);">自动抽取入选项目卡片的真实踩坑记录，生成面试官高频追问与架构权衡应答思路</div>
+                </div>
+                <div id="cheatsheet-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let latestCompileData = null;
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function switchView(view) {
+      document.getElementById("view-assets").classList.toggle("hidden", view !== "assets");
+      document.getElementById("view-compiler").classList.toggle("hidden", view !== "compiler");
+      document.getElementById("tab-assets").classList.toggle("active", view === "assets");
+      document.getElementById("tab-compiler").classList.toggle("active", view === "compiler");
+    }
+
+    function switchResultTab(tabName) {
+      const tabs = ["resume", "pitch", "diff", "cheat"];
+      tabs.forEach(t => {
+        document.getElementById("subtab-" + t).classList.toggle("active", t === tabName);
+        document.getElementById("panel-" + t).classList.toggle("hidden", t !== tabName);
+      });
+    }
+
+    function showGlobalError(msg) {
+      const el = document.getElementById("global-error");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    async function loadProfile() {
+      try {
+        const res = await fetch("/api/profile");
+        if (!res.ok) {
+          const err = await res.json();
+          showGlobalError(err.detail || "加载原子经验库失败");
+          return;
+        }
+        const data = await res.json();
+        renderNavbarStats(data.stats);
+        renderAssetsView(data.profile, data.missing_metrics);
+      } catch (e) {
+        showGlobalError("无法连接后端接口：" + e.message);
+      }
+    }
+
+    function renderNavbarStats(stats) {
+      const missingCls = stats.missing_metrics_count > 0 ? "warn" : "ok";
+      document.getElementById("nav-stats").innerHTML = `
+        <span class="stat-chip mono">v${escapeHtml(stats.version)}</span>
+        <span class="stat-chip">经验卡片 <strong>${stats.card_count}</strong> 张</span>
+        <span class="stat-chip">原子战绩 <strong>${stats.bullet_count}</strong> 条</span>
+        <span class="stat-chip ${missingCls}">待补充指标 <strong>${stats.missing_metrics_count}</strong></span>
+      `;
+    }
+
+    function renderAssetsView(profile, missingMetrics) {
+      const hf = profile.hard_facts;
+
+      // Missing metrics alert
+      const banner = document.getElementById("missing-metrics-banner");
+      if (missingMetrics && missingMetrics.length > 0) {
+        banner.classList.remove("hidden");
+        document.getElementById("missing-metrics-list").innerHTML = missingMetrics
+          .map(m => `<li><code>${escapeHtml(m.card_id)} / ${escapeHtml(m.bullet_id)}</code>：${escapeHtml(m.metric)}</li>`)
+          .join("");
+      } else {
+        banner.classList.add("hidden");
+      }
+
+      // Experience Cards (Visual Centerpiece)
+      const cardsEl = document.getElementById("experience-cards");
+      if (!profile.experiences || profile.experiences.length === 0) {
+        cardsEl.innerHTML = `<div class="card">当前经验库暂无经验卡片，请先运行 <code>atomic-graph init --use-mock</code> 或 <code>atomic-graph mine</code>。</div>`;
+      } else {
+        cardsEl.innerHTML = profile.experiences.map(card => {
+          const bulletsHtml = (card.bullets || []).map(b => `
+            <div class="bullet-card">
+              <div class="bullet-top">
+                <span class="bid-tag">${escapeHtml(b.bullet_id)}</span>
+                <span class="focus-tag">${escapeHtml(b.focus_tag)}</span>
+              </div>
+              <div class="metric-highlight">量化结果：${escapeHtml(b.metric)}</div>
+              <p class="bullet-action">${escapeHtml(b.action)}</p>
+              <p class="bullet-tech"><strong>技术方案：</strong>${escapeHtml(b.tech_detail)}</p>
+              <details class="evidence-toggle">
+                <summary>查看原始溯源依据（防幻觉核验源）</summary>
+                <p>${escapeHtml(b.raw_evidence)}</p>
+              </details>
+            </div>
+          `).join("");
+
+          const hintsEntries = Object.entries(card.angle_hints || {});
+          const hintsHtml = hintsEntries.length ? `
+            <div>
+              <h4 class="sub-block-title">多视角叙事指令 <span class="count-pill">${hintsEntries.length} 个方向</span></h4>
+              <div class="two-col-grid">
+                ${hintsEntries.map(([k, v]) => `
+                  <div class="angle-card">
+                    <span class="angle-key">方向：${escapeHtml(k)}</span>
+                    ${escapeHtml(v)}
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          ` : "";
+
+          const pitfallsHtml = (card.pitfalls && card.pitfalls.length) ? `
+            <div>
+              <h4 class="sub-block-title">踩坑与架构权衡记录 <span class="count-pill">${card.pitfalls.length} 条 · 用于生成面试小抄</span></h4>
+              <div class="two-col-grid">
+                ${card.pitfalls.map(p => `
+                  <div class="pitfall-card">
+                    <span class="pitfall-id">${escapeHtml(p.pitfall_id)}</span>
+                    <div><strong>痛点：</strong>${escapeHtml(p.problem)}</div>
+                    <div><strong>方案：</strong>${escapeHtml(p.solution)}</div>
+                    <div><strong>权衡：</strong>${escapeHtml(p.tradeoff)}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          ` : "";
+
+          return `
+            <article class="exp-card">
+              <div class="exp-card-header">
+                <div>
+                  <span class="exp-id-badge">${escapeHtml(card.card_id)}</span>
+                  <h3 class="exp-title">${escapeHtml(card.project_name)}</h3>
+                  <div class="exp-meta">${escapeHtml(card.company)} · ${escapeHtml(card.role)} · ${escapeHtml(card.period)}</div>
+                </div>
+                <div class="tag-row">
+                  ${(card.domain_tags || []).map(t => `<span class="tag-pill">${escapeHtml(t)}</span>`).join("")}
+                </div>
+              </div>
+              <div class="exp-body">
+                <div class="context-box">
+                  <div class="context-label">业务背景与痛点 (Context)</div>
+                  <div>${escapeHtml(card.context)}</div>
+                </div>
+
+                <div>
+                  <h4 class="sub-block-title">原子战绩卡片 <span class="count-pill">${(card.bullets || []).length} 条独立原子</span></h4>
+                  <div class="bullets-grid">${bulletsHtml}</div>
+                </div>
+
+                ${hintsHtml}
+                ${pitfallsHtml}
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      // Hard Facts
+      const eduHtml = (hf.education || []).map(e =>
+        `<div>${escapeHtml(e.school)} · ${escapeHtml(e.major)}（${escapeHtml(e.degree)}）<span style="color:var(--text-muted); margin-left:6px;">${escapeHtml(e.period)}</span></div>`
+      ).join("");
+      document.getElementById("hard-facts-body").innerHTML = `
+        <div class="info-row">
+          <div style="font-size:17px; font-weight:800;">${escapeHtml(hf.name)} <span style="font-size:13px; font-weight:500; color:var(--text-muted);">· ${escapeHtml(hf.city)}</span></div>
+          <div style="font-size:12.5px; color:var(--text-secondary); margin-top:2px;">${escapeHtml(hf.email || "")}${hf.phone ? " · " + escapeHtml(hf.phone) : ""}</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">真实任职公司</div>
+          <div class="pill-wrap">${(hf.companies || []).map(c => `<span class="tag-pill">${escapeHtml(c)}</span>`).join("")}</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">真实担任职位</div>
+          <div class="pill-wrap">${(hf.roles || []).map(r => `<span class="tag-pill">${escapeHtml(r)}</span>`).join("")}</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">教育背景</div>
+          ${eduHtml}
+        </div>
+      `;
+
+      // Skills Matrix
+      const renderTier = (title, note, items, cls) => `
+        <div class="skill-tier">
+          <div class="skill-tier-head">
+            <span class="skill-tier-name">${title}</span>
+            <span class="skill-tier-note">${note}</span>
+          </div>
+          <div class="pill-wrap">
+            ${(items && items.length ? items : ["暂无"]).map(s => `<span class="${cls}">${escapeHtml(s)}</span>`).join("")}
+          </div>
+        </div>
+      `;
+      document.getElementById("skills-matrix").innerHTML = [
+        renderTier("Core · 核心主力技术栈", "可随时接受面试官深度追问", hf.skills_core, "pill-core"),
+        renderTier("Familiar · 熟练应用技术栈", "项目实战中使用过", hf.skills_familiar, "pill-familiar"),
+        renderTier("Exposed · 仅了解 / 夸大监控红线", "写“精通”将被代码护栏自动拦截", hf.skills_exposed, "pill-exposed"),
+      ].join("");
+    }
+
+    async function loadSampleJDs() {
+      try {
+        const res = await fetch("/api/sample-jds");
+        if (!res.ok) return;
+        const data = await res.json();
+        window.__sampleJDs = data.samples || [];
+        const container = document.getElementById("sample-jd-buttons");
+        const descriptions = [
+          "侧重业务流 SOP 重构、非标文档解析与交付周期提效（fde_solution 视角）",
+          "侧重 Evals 黄金评测集、防幻觉护栏与模型路由成本优化（ai_engineering 视角）",
+        ];
+        container.innerHTML = window.__sampleJDs.map((s, idx) => `
+          <button class="sample-btn" onclick="fillSampleJD(${idx})">
+            <span class="sample-btn-title">样本 ${idx + 1}：${escapeHtml(s.label)}</span>
+            <span class="sample-btn-sub">${escapeHtml(descriptions[idx] || "点击自动填入右侧对比测试")}</span>
+          </button>
+        `).join("");
+      } catch (_) {}
+    }
+
+    function fillSampleJD(idx) {
+      const sample = (window.__sampleJDs || [])[idx];
+      if (sample) {
+        document.getElementById("jd-input").value = sample.content;
+      }
+    }
+
+    function quickDemoCompile(idx) {
+      fillSampleJD(idx);
+      runCompile();
+    }
+
+    async function runCompile() {
+      const jdText = document.getElementById("jd-input").value.trim();
+      if (jdText.length < 5) {
+        alert("请先在左侧粘贴目标岗位 JD，或点击上方内置样本按钮。");
+        return;
+      }
+
+      const btn = document.getElementById("btn-compile");
+      const spinner = document.getElementById("compile-spinner");
+      btn.disabled = true;
+      spinner.classList.remove("hidden");
+
+      try {
+        const res = await fetch("/api/compile", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            jd_text: jdText,
+            max_retries: 2,
+            enable_llm_judge: document.getElementById("toggle-llm-judge").checked,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "编译请求失败");
+        latestCompileData = data;
+        renderCompileResult(data);
+      } catch (e) {
+        alert("编译失败：" + e.message);
+      } finally {
+        btn.disabled = false;
+        spinner.classList.add("hidden");
+      }
+    }
+
+    function renderCompileResult(data) {
+      document.getElementById("compiler-empty").classList.add("hidden");
+      document.getElementById("compiler-results").classList.remove("hidden");
+
+      const badge = document.getElementById("engine-badge");
+      badge.textContent = data.engine_mode === "live_llm" ? "Live LLM 引擎" : "离线确定性模拟引擎";
+
+      const report = data.audit_report || { passed: false, violations: [], checked_numbers: [], checked_skills: [] };
+      const auditPanel = document.getElementById("audit-panel");
+
+      if (data.passed && data.package) {
+        auditPanel.className = "audit-banner audit-pass";
+        auditPanel.innerHTML = `
+          <div class="audit-top">
+            <div>
+              <span class="badge-pass">PASS · 双层防幻觉校验通过</span>
+              <span style="margin-left:8px; font-size:13px; font-weight:700; color:#065f46;">
+                匹配度 ${data.package.overall_match_score}/100 · 视角 ${escapeHtml(data.package.detected_angle)}
+              </span>
+            </div>
+            <div class="action-bar">
+              <button id="btn-download-pdf" class="btn btn-primary btn-sm" onclick="downloadPdf()">⬇ 导出 PDF 简历</button>
+              <button id="btn-export-bundle" class="btn btn-success btn-sm" onclick="exportBundle()">保存 5 份交付包</button>
+            </div>
+          </div>
+          <div class="audit-meta">
+            <span><strong>已核验数字 (${(report.checked_numbers || []).length})：</strong>${escapeHtml((report.checked_numbers || []).join(", ") || "无")}</span>
+            <span><strong>已核验技能 (${(report.checked_skills || []).length})：</strong>${escapeHtml((report.checked_skills || []).join(" · ") || "无")}</span>
+          </div>
+          <div id="export-status" class="export-toast hidden"></div>
+        `;
+      } else {
+        auditPanel.className = "audit-banner audit-fail";
+        const violationsHtml = (report.violations || []).map(v => `
+          <li style="margin-bottom:6px;">
+            <strong>[${escapeHtml(v.layer)} / ${escapeHtml(v.rule_code)}]</strong> ${escapeHtml(v.detail)}
+            <div style="font-size:11.5px; color:#991b1b;">违规文本：${escapeHtml(v.offending_text)}</div>
+          </li>
+        `).join("");
+        auditPanel.innerHTML = `
+          <div><span class="badge-fail">FAIL · 防幻觉护栏拦截</span> <span style="margin-left:8px; font-size:13px; color:#991b1b;">${escapeHtml(data.error || "检测到违规幻觉内容")}</span></div>
+          <ul style="margin:10px 0 0 18px; padding:0; font-size:12.5px; color:#7f1d1d;">${violationsHtml}</ul>
+        `;
+      }
+
+      const pkg = data.package;
+      document.getElementById("result-subtabs-wrap").classList.toggle("hidden", !pkg);
+      if (!pkg) return;
+
+      // Default to A4 Resume Preview tab so user sees the PDF-ready resume right away
+      switchResultTab("resume");
+
+      // Resume HTML preview
+      document.getElementById("resume-preview-frame").srcdoc = data.resume_html || "";
+
+      // Pitch & Match tab
+      document.getElementById("res-role-title").textContent = pkg.target_role_title;
+      document.getElementById("res-angle").textContent = "视角：" + pkg.detected_angle;
+      document.getElementById("res-rationale").textContent = pkg.match_rationale;
+      document.getElementById("res-score").textContent = pkg.overall_match_score + "/100";
+      document.getElementById("res-pitch").textContent = pkg.greeting_pitch;
+      document.getElementById("res-skills").innerHTML = (pkg.selected_skills || []).map(s =>
+        `<span class="pill-core">${escapeHtml(s)}</span>`
+      ).join("");
+
+      // Diff tab
+      document.getElementById("diff-list").innerHTML = (pkg.projects || []).map(proj =>
+        (proj.bullets || []).map((b, idx) => `
+          <div class="diff-item">
+            <div class="diff-item-head">
+              <div>
+                ${(b.source_bullet_ids || []).map(id => `<span class="bid-tag">${escapeHtml(id)}</span>`).join(" ")}
+                <strong style="margin-left:6px;">${escapeHtml(proj.project_name)} · 条目 ${idx + 1}</strong>
+              </div>
+              <span style="color:var(--text-muted);">对齐理由：${escapeHtml(b.alignment_reason)}</span>
+            </div>
+            <div class="diff-cols">
+              <div class="diff-orig">
+                <div style="font-size:11px; font-weight:700; color:var(--text-muted); margin-bottom:4px;">原始原子事实</div>
+                ${escapeHtml(b.original_text)}
+              </div>
+              <div class="diff-new">
+                <div style="font-size:11px; font-weight:700; color:var(--green); margin-bottom:4px;">JD 术语对齐改写（已通过护栏校验）</div>
+                ${escapeHtml(b.tailored_text)}
+              </div>
+            </div>
+          </div>
+        `).join("")
+      ).join("");
+
+      // Cheat sheet tab
+      document.getElementById("cheatsheet-list").innerHTML = (pkg.interview_cheat_sheet || []).map((item, idx) => `
+        <details ${idx === 0 ? "open" : ""} class="qa-item">
+          <summary>
+            <span>Q${idx + 1}. ${escapeHtml(item.likely_question)}</span>
+            <span class="pitfall-id">${escapeHtml(item.source_pitfall_id)}</span>
+          </summary>
+          <div class="qa-answer">
+            <strong>基于真实踩坑的应答要点：</strong>${escapeHtml(item.recommended_answer)}
+          </div>
+        </details>
+      `).join("") || `<p style="color:var(--text-muted); font-size:13px;">当前入选项目未关联踩坑记录。</p>`;
+    }
+
+    async function downloadPdf() {
+      if (!latestCompileData || !latestCompileData.package) return;
+      const btns = [
+        document.getElementById("btn-download-pdf"),
+        document.getElementById("btn-download-pdf-2"),
+      ].filter(Boolean);
+      btns.forEach(b => { b.disabled = true; b.textContent = "正在生成 PDF..."; });
+
+      try {
+        const res = await fetch("/api/export-pdf", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ package: latestCompileData.package }),
+        });
+
+        if (!res.ok) {
+          // Graceful fallback to browser print-to-PDF if headless Chrome isn't available
+          openPrintableResume(true);
+          return;
+        }
+
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        const safeRole = (latestCompileData.package.target_role_title || "定制简历").replace(/[\\/:*?"<>|\s]+/g, "_").slice(0, 40);
+        a.href = url;
+        a.download = `AtomicGraph_${safeRole}.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+
+        const statusEl = document.getElementById("export-status");
+        if (statusEl) {
+          statusEl.classList.remove("hidden");
+          statusEl.innerHTML = `<strong>PDF 导出成功：</strong>已触发浏览器下载，并同步保存至 <code>data/outputs/tailored_resume.pdf</code>。`;
+        }
+      } catch (e) {
+        openPrintableResume(true);
+      } finally {
+        btns.forEach(b => { b.disabled = false; b.textContent = "⬇ 导出 PDF 简历"; });
+      }
+    }
+
+    function openPrintableResume(autoPrint = false) {
+      if (!latestCompileData || !latestCompileData.resume_html) return;
+      const win = window.open("", "_blank");
+      if (win) {
+        win.document.open();
+        win.document.write(latestCompileData.resume_html);
+        win.document.close();
+        if (autoPrint) {
+          win.focus();
+          setTimeout(() => win.print(), 300);
+        }
+      }
+    }
+
+    async function copyPitch() {
+      const text = document.getElementById("res-pitch").textContent;
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        const btn = document.getElementById("btn-copy-pitch");
+        btn.textContent = "已复制 ✓";
+        setTimeout(() => { btn.textContent = "一键复制"; }, 1800);
+      } catch (_) {
+        alert("复制失败，请手动选中文本复制。");
+      }
+    }
+
+    async function exportBundle() {
+      if (!latestCompileData || !latestCompileData.package) return;
+      const btn = document.getElementById("btn-export-bundle");
+      btn.disabled = true;
+      btn.textContent = "正在保存...";
+      try {
+        const res = await fetch("/api/export", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            package: latestCompileData.package,
+            audit_report: latestCompileData.audit_report,
+          }),
+        });
+        const result = await res.json();
+        if (!res.ok) throw new Error(result.detail || "保存失败");
+        const statusEl = document.getElementById("export-status");
+        statusEl.classList.remove("hidden");
+        statusEl.innerHTML = `
+          <div><strong>已保存全部 5 份交付文件至 <code>${escapeHtml(result.out_dir)}</code>：</strong></div>
+          <ul style="margin:6px 0 0 18px; padding:0; font-family:monospace; font-size:11.5px;">
+            ${Object.values(result.files).map(f => `<li>${escapeHtml(f)}</li>`).join("")}
+          </ul>
+        `;
+      } catch (e) {
+        alert("保存失败：" + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "保存 5 份交付包";
+      }
+    }
+
+    // Initialize
+    loadProfile();
+    loadSampleJDs();
+  </script>
+</body>
+</html>

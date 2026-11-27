@@ -1,0 +1,13 @@
+README.md
+pyproject.toml
+src/atomic_graph/__init__.py
+src/atomic_graph/config.py
+src/atomic_graph/schema.py
+src/atomic_graph/storage.py
+src/atomic_graph.egg-info/PKG-INFO
+src/atomic_graph.egg-info/SOURCES.txt
+src/atomic_graph.egg-info/dependency_links.txt
+src/atomic_graph.egg-info/entry_points.txt
+src/atomic_graph.egg-info/requires.txt
+src/atomic_graph.egg-info/top_level.txt
+tests/test_schema_storage.py

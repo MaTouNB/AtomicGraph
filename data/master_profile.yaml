@@ -1,0 +1,79 @@
+version: 1.0.0
+updated_at: '2026-11-24T13:20:12+08:00'
+hard_facts:
+  name: 林默
+  city: 武汉
+  phone: 138-0000-0000
+  email: linmo.ai@example.com
+  education:
+  - school: 武汉理工大学
+    degree: 本科
+    major: 软件工程
+    period: 2019.09 - 2023.06
+  companies:
+  - 星辰企服咨询有限公司
+  roles:
+  - AI开发工程师
+  skills_core:
+  - Python
+  - FastAPI
+  - LLM工作流编排
+  - 结构化数据抽取与清洗
+  - 自动化评测(Evals)
+  - 防幻觉护栏(Guardrails)
+  skills_familiar:
+  - LangChain
+  - Playwright
+  - RAG检索优化
+  - SQL
+  skills_exposed:
+  - Docker
+  - Vue
+experiences:
+- card_id: exp_01
+  project_name: 企业投融资尽调与行业研报自动化交付系统
+  company: 星辰企服咨询有限公司
+  role: AI开发工程师
+  period: 2024.07 - 至今
+  domain_tags:
+  - 金融科技
+  - 企业服务
+  - 投融资尽调
+  - AI解决方案(FDE)
+  - 文档解析
+  - Evals与工程化
+  context: '面向企业投融资与上市辅导场景，咨询顾问人工核查几十份非标 PDF 财报、审计报告与工商记录耗时极长（单份平均 16 小时）， 且直接调用大模型存在跨页表格解析错行、财务口径不一致及推理成本高昂等生产级难题。
+
+    '
+  bullets:
+  - bullet_id: exp01_b1
+    focus_tag: 业务链路重构与交付效率
+    action: 深入拆解咨询顾问尽调 SOP，设计“版面解析-段落路由-结构化抽取-勾稽校验”四阶段自动化交付工作流
+    tech_detail: 通过版面分析识别跨页表格边界并自动继承表头，结合强约束 JSON Schema 输出核心财务字段与原文页码溯源
+    metric: 将单份初步尽调底稿的资料提取与初稿生成耗时从 16 小时缩短至 1.5 小时
+    raw_evidence: 单份初步尽调底稿的资料提取与初稿生成时间从 16 小时缩短到了 1.5 小时左右
+  - bullet_id: exp01_b2
+    focus_tag: 自动化评测(Evals)与防幻觉护栏
+    action: 搭建自动化评测基准（Evals）与确定性财务数据勾稽校验护栏（Guardrails）
+    tech_detail: 构建包含 120 份脱敏尽调报告的黄金测试集，引入 Python 规则校验器验证资产负债表平衡公式并触发异常自动重试
+    metric: 核心财务字段提取准确率从 81% 提升至 98.2%
+    raw_evidence: 在 120 份黄金测试集上，核心财务字段提取准确率从最初的 81% 提升到了 98.2%
+  - bullet_id: exp01_b3
+    focus_tag: 模型分级路由与推理成本优化
+    action: 设计多模型分级路由（Model Routing）架构，优化长文档解析与推理链路成本
+    tech_detail: 将常规段落抽取下沉至高性价比模型，仅在跨表逻辑冲突仲裁环节调用旗舰推理模型
+    metric: 单份 150 页报告平均推理成本从 ¥1.85 降至 ¥0.24，降幅达 87%
+    raw_evidence: 单份报告平均推理成本从 ¥1.85 降到了 ¥0.24（降幅约 87%）
+  pitfalls:
+  - pitfall_id: exp01_p1
+    problem: 长篇 PDF 财报跨页表格使用纯文本切片后列名错乱，导致模型混淆不同年份的财务数据
+    solution: 放弃纯文本切片，改用版面分析识别表格边界并自动拼接跨页表头，同时强制输出 source_page 原文页码引用
+    tradeoff: 未采用多模态端到端视觉大模型逐页识别（推理延迟高且单页成本贵），而选择规则版面解析+关键页上下文拼接，兼顾速度与精度
+  - pitfall_id: exp01_p2
+    problem: 早期全链路使用旗舰模型导致单份长报告成本高达 ¥1.85，且偶发财务指标四舍五入口径不一致
+    solution: 建立 120 份报告黄金评测集，拆分轻量抽取与复杂仲裁模型路由，并前置 Python 确定性财务公式勾稽校验
+    tradeoff: 牺牲少量端到端黑盒简洁性，换取了 87% 的成本下降与确定性的金融合规可审计性
+  angle_hints:
+    fde_solution: 重点突出深入业务一线拆解尽调 SOP、重构顾问交付链路、将耗时从 16 小时压缩至 1.5 小时的业务价值与合规溯源能力
+    ai_engineering: 重点突出 120 份黄金评测集（Evals）、确定性财务勾稽护栏（Guardrails）、跨页表格清洗管道及模型路由降本 87%
+      的工程深度

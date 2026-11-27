@@ -1,0 +1,2 @@
+[console_scripts]
+atomic-graph = atomic_graph.cli:app

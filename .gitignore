@@ -1,0 +1,15 @@
+
+# Security & build hygiene
+.env
+.env.*
+!.env.example
+.DS_Store
+node_modules/
+dist/
+out/
+__pycache__/
+*.mp4
+*.mov
+*.db
+*.sqlite
+*.sqlite3
